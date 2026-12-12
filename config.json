@@ -1,0 +1,54 @@
+{
+  "market": "cn",
+  "initial_cash": 100000,
+  "max_positions": 5,
+  "position_weight": 0.18,
+  "commission_rate": 0.00025,
+  "commission_min": 5.0,
+  "stamp_duty": 0.001,
+  "transfer_fee": 0.00001,
+  "stop_loss": -0.08,
+  "take_profit": 0.25,
+  "watchlist": [
+    { "code": "510300", "name": "沪深300ETF", "type": "etf" },
+    { "code": "510500", "name": "中证500ETF", "type": "etf" },
+    { "code": "159915", "name": "创业板ETF", "type": "etf" },
+    { "code": "600519", "name": "贵州茅台", "type": "stock" },
+    { "code": "000001", "name": "平安银行", "type": "stock" },
+    { "code": "600036", "name": "招商银行", "type": "stock" },
+    { "code": "601318", "name": "中国平安", "type": "stock" },
+    { "code": "300750", "name": "宁德时代", "type": "stock" },
+    { "code": "002594", "name": "比亚迪", "type": "stock" },
+    { "code": "600900", "name": "长江电力", "type": "stock" }
+  ],
+  "strategy": {
+    "tech_weight": 0.35,
+    "factor_weight": 0.25,
+    "ml_weight": 0.2,
+    "sentiment_weight": 0.2,
+    "buy_threshold": 0.2,
+    "sell_threshold": -0.2,
+    "trend_filter": true,
+    "trend_ma": 60,
+    "lookback_days": 260,
+    "min_bars": 80
+  },
+  "ml": {
+    "enabled": true,
+    "label_days": 5,
+    "min_samples": 400,
+    "retrain_every": 20
+  },
+  "sentiment": {
+    "enabled": false,
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "api_key_env": "STOCKAI_LLM_KEY",
+    "max_news": 10
+  },
+  "backtest": {
+    "start": "2023-01-01",
+    "end": "2026-12-31",
+    "benchmark": "510300"
+  }
+}
